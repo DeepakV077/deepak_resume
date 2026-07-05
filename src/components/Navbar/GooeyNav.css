@@ -1,0 +1,503 @@
+/* ===========================
+   Gooey Navigation
+   Theme : White • Blue • Black
+=========================== */
+
+:root{
+
+--nav-bg:rgba(255,255,255,.75);
+
+--nav-border:rgba(255,255,255,.45);
+
+--nav-shadow:0 10px 40px rgba(37,99,235,.08);
+
+--nav-text:#111827;
+
+--nav-hover:#2563EB;
+
+--pill:#2563EB;
+
+--pill-text:#ffffff;
+
+--color-1:#2563EB;
+--color-2:#3B82F6;
+--color-3:#60A5FA;
+--color-4:#1D4ED8;
+
+}
+
+.gooey-nav-container{
+
+position:relative;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+}
+
+.gooey-nav-container nav{
+
+position:relative;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+padding:.35rem;
+
+background:var(--nav-bg);
+
+backdrop-filter:blur(20px);
+
+-webkit-backdrop-filter:blur(20px);
+
+border:1px solid var(--nav-border);
+
+border-radius:999px;
+
+box-shadow:var(--nav-shadow);
+
+overflow:hidden;
+
+}
+
+.gooey-nav-container nav ul{
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+gap:.4rem;
+
+list-style:none;
+
+padding:0;
+
+margin:0;
+
+position:relative;
+
+z-index:10;
+
+}
+
+.gooey-nav-container nav ul li{
+
+position:relative;
+
+border-radius:999px;
+
+transition:.35s;
+
+cursor:pointer;
+
+user-select:none;
+
+}
+
+.gooey-nav-container nav ul li a{
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+padding:.9rem 1.4rem;
+
+font-size:.95rem;
+
+font-weight:600;
+
+letter-spacing:.2px;
+
+color:var(--nav-text);
+
+text-decoration:none;
+
+transition:.35s;
+
+border-radius:999px;
+
+white-space:nowrap;
+
+}
+
+.gooey-nav-container nav ul li:hover a{
+
+color:var(--nav-hover);
+
+}
+
+.gooey-nav-container nav ul li.active a{
+
+color:var(--pill-text);
+
+}
+
+.gooey-nav-container nav ul li::after{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+background:var(--pill);
+
+border-radius:999px;
+
+transform:scale(.5);
+
+opacity:0;
+
+transition:.35s cubic-bezier(.19,1,.22,1);
+
+z-index:-1;
+
+}
+
+.gooey-nav-container nav ul li.active::after{
+
+opacity:1;
+
+transform:scale(1);
+
+}
+
+.gooey-nav-container nav ul li:focus-within{
+
+outline:2px solid #3B82F6;
+
+outline-offset:4px;
+
+border-radius:999px;
+
+}
+
+/* ========================
+   Effect Layers
+======================== */
+
+.effect{
+
+position:absolute;
+
+left:0;
+
+top:0;
+
+width:0;
+
+height:0;
+
+pointer-events:none;
+
+display:grid;
+
+place-items:center;
+
+z-index:2;
+
+}
+
+.effect.text{
+
+font-weight:600;
+
+font-size:.95rem;
+
+color:white;
+
+overflow:hidden;
+
+transition:.35s;
+
+}
+
+.effect.text.active{
+
+color:white;
+
+}
+
+.effect.filter{
+
+mix-blend-mode:normal;
+
+filter:blur(3px) contrast(20);
+
+}
+
+.effect.filter::before{
+
+content:"";
+
+position:absolute;
+
+inset:-40px;
+
+background:transparent;
+
+z-index:-2;
+
+}
+
+.effect.filter::after{
+
+content:"";
+
+position:absolute;
+
+inset:4px;
+
+background:var(--pill);
+
+border-radius:999px;
+
+transform:scale(.5);
+
+opacity:0;
+
+z-index:-1;
+
+}
+
+.effect.active::after{
+
+animation:pillGrow .35s forwards;
+
+}
+
+@keyframes pillGrow{
+
+to{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+}/* ===========================
+   PARTICLES
+=========================== */
+
+.particle,
+.point {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  opacity: 0;
+  transform-origin: center;
+}
+
+.particle {
+  position: absolute;
+  left: calc(50% - 9px);
+  top: calc(50% - 9px);
+
+  animation: particle var(--time) ease forwards;
+}
+
+.point {
+  width: 100%;
+  height: 100%;
+
+  background: var(--color);
+
+  animation: point var(--time) ease forwards;
+}
+
+/* ===========================
+   PARTICLE ANIMATION
+=========================== */
+
+@keyframes particle {
+
+  0% {
+
+    opacity:1;
+
+    transform:
+      rotate(0deg)
+      translate(
+        var(--start-x),
+        var(--start-y)
+      );
+
+    animation-timing-function:cubic-bezier(.55,0,1,.45);
+
+  }
+
+  70%{
+
+    opacity:1;
+
+    transform:
+      rotate(calc(var(--rotate) * .5))
+      translate(
+        calc(var(--end-x) * 1.2),
+        calc(var(--end-y) * 1.2)
+      );
+
+  }
+
+  85%{
+
+    opacity:1;
+
+    transform:
+      rotate(calc(var(--rotate) * .7))
+      translate(
+        var(--end-x),
+        var(--end-y)
+      );
+
+  }
+
+  100%{
+
+    opacity:0;
+
+    transform:
+      rotate(var(--rotate))
+      translate(
+        calc(var(--end-x) * .4),
+        calc(var(--end-y) * .4)
+      );
+
+  }
+
+}
+
+@keyframes point{
+
+  0%{
+
+    transform:scale(0);
+
+    opacity:0;
+
+  }
+
+  30%{
+
+    transform:scale(.45);
+
+    opacity:1;
+
+  }
+
+  60%{
+
+    transform:scale(var(--scale));
+
+    opacity:1;
+
+  }
+
+  85%{
+
+    transform:scale(var(--scale));
+
+    opacity:1;
+
+  }
+
+  100%{
+
+    transform:scale(0);
+
+    opacity:0;
+
+  }
+
+}
+
+/* ===========================
+   SMOOTH TRANSITIONS
+=========================== */
+
+.gooey-nav-container *{
+
+transition:
+color .25s ease,
+background .25s ease,
+transform .25s ease;
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width:1024px){
+
+.gooey-nav-container nav{
+
+padding:.3rem;
+
+}
+
+.gooey-nav-container nav ul{
+
+gap:.25rem;
+
+}
+
+.gooey-nav-container nav ul li a{
+
+padding:.8rem 1.1rem;
+
+font-size:.9rem;
+
+}
+
+}
+
+@media (max-width:768px){
+
+.gooey-nav-container{
+
+display:none;
+
+}
+
+}
+
+/* ===========================
+   ACCESSIBILITY
+=========================== */
+
+.gooey-nav-container a{
+
+-webkit-tap-highlight-color:transparent;
+
+}
+
+.gooey-nav-container a:focus-visible{
+
+outline:none;
+
+}
+
+.gooey-nav-container nav ul li:hover{
+
+transform:translateY(-2px);
+
+}
+
+.gooey-nav-container nav ul li:active{
+
+transform:scale(.96);
+
+}

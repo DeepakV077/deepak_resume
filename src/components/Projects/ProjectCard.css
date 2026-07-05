@@ -1,0 +1,431 @@
+/* ===================================================
+   PROJECT CARD
+=================================================== */
+
+.project-card{
+
+display:grid;
+
+grid-template-columns:1.1fr 1fr;
+
+gap:3rem;
+
+align-items:center;
+
+padding:2rem;
+
+margin-bottom:5rem;
+
+background:#ffffff;
+
+border:1px solid rgba(229,231,235,.8);
+
+border-radius:28px;
+
+transition:.4s ease;
+
+position:relative;
+
+overflow:hidden;
+
+box-shadow:0 25px 60px rgba(15,23,42,.06);
+
+}
+
+.project-card:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 40px 80px rgba(37,99,235,.14);
+
+}
+
+/* Alternate Layout */
+
+.project-card:nth-child(even){
+
+grid-template-columns:1fr 1.1fr;
+
+}
+
+.project-card:nth-child(even) .project-image{
+
+order:2;
+
+}
+
+.project-card:nth-child(even) .project-content{
+
+order:1;
+
+}
+
+/* ===================================================
+   IMAGE
+=================================================== */
+
+.project-image{
+
+width:100%;
+
+}
+
+/* ===================================================
+   CONTENT
+=================================================== */
+
+.project-content{
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+}
+
+.project-top{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:1rem;
+
+flex-wrap:wrap;
+
+gap:.8rem;
+
+}
+
+.project-badge{
+
+padding:.5rem 1rem;
+
+border-radius:999px;
+
+font-size:.78rem;
+
+font-weight:700;
+
+}
+
+.project-category{
+
+font-size:.82rem;
+
+font-weight:600;
+
+color:#64748B;
+
+text-transform:uppercase;
+
+letter-spacing:1px;
+
+}
+
+.project-content h3{
+
+font-size:2rem;
+
+font-family:"Space Grotesk",sans-serif;
+
+font-weight:700;
+
+margin-bottom:.3rem;
+
+color:#111827;
+
+}
+
+.project-content h4{
+
+font-size:1.05rem;
+
+font-weight:600;
+
+color:#2563EB;
+
+margin-bottom:1rem;
+
+}
+
+.project-content p{
+
+font-size:1rem;
+
+line-height:1.8;
+
+color:#6B7280;
+
+margin-bottom:1.8rem;
+
+}
+
+/* ===================================================
+   TECH STACK
+=================================================== */
+
+.tech-stack{
+
+display:flex;
+
+flex-wrap:wrap;
+
+gap:.8rem;
+
+margin-bottom:2rem;
+
+}
+
+.tech-chip{
+
+padding:.55rem 1rem;
+
+background:#EFF6FF;
+
+color:#2563EB;
+
+border-radius:999px;
+
+font-size:.82rem;
+
+font-weight:600;
+
+transition:.3s;
+
+}
+
+.tech-chip:hover{
+
+background:#2563EB;
+
+color:white;
+
+}
+
+/* ===================================================
+   FEATURES
+=================================================== */
+
+.feature-list{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:.8rem;
+
+margin-bottom:2rem;
+
+list-style:none;
+
+padding:0;
+
+}
+
+.feature-list li{
+
+font-size:.92rem;
+
+color:#374151;
+
+}
+
+/* ===================================================
+   BUTTONS
+=================================================== */
+
+.project-buttons{
+
+display:flex;
+
+gap:1rem;
+
+flex-wrap:wrap;
+
+}
+
+.project-buttons a,
+
+.project-buttons button{
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+gap:.6rem;
+
+padding:.9rem 1.4rem;
+
+border-radius:14px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+font-size:.92rem;
+
+}
+
+.github-btn{
+
+background:#111827;
+
+color:white;
+
+}
+
+.github-btn:hover{
+
+background:#000;
+
+transform:translateY(-4px);
+
+}
+
+.live-btn{
+
+background:#2563EB;
+
+color:white;
+
+}
+
+.live-btn:hover{
+
+background:#1D4ED8;
+
+transform:translateY(-4px);
+
+}
+
+.details-btn{
+
+background:white;
+
+border:1px solid #E5E7EB;
+
+color:#111827;
+
+}
+
+.details-btn:hover{
+
+background:#F8FAFC;
+
+transform:translateY(-4px);
+
+}
+
+/* ===================================================
+   FEATURED CARD
+=================================================== */
+
+.project-card.featured{
+
+border:2px solid rgba(37,99,235,.18);
+
+background:linear-gradient(
+180deg,
+#ffffff,
+#f8fbff
+);
+
+}
+
+/* ===================================================
+   RESPONSIVE
+=================================================== */
+
+@media(max-width:1100px){
+
+.project-card,
+
+.project-card:nth-child(even){
+
+grid-template-columns:1fr;
+
+}
+
+.project-card:nth-child(even) .project-image,
+
+.project-card:nth-child(even) .project-content{
+
+order:unset;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.project-card{
+
+padding:1.5rem;
+
+gap:2rem;
+
+}
+
+.project-content h3{
+
+font-size:1.7rem;
+
+}
+
+.feature-list{
+
+grid-template-columns:1fr;
+
+}
+
+.project-buttons{
+
+flex-direction:column;
+
+}
+
+.project-buttons a,
+
+.project-buttons button{
+
+width:100%;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.project-card{
+
+padding:1.2rem;
+
+}
+
+.project-content h3{
+
+font-size:1.45rem;
+
+}
+
+.project-content h4{
+
+font-size:.95rem;
+
+}
+
+.project-content p{
+
+font-size:.95rem;
+
+}
+
+}
