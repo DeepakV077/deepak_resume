@@ -1,28 +1,38 @@
 import Navbar from "../components/Navbar/Navbar";
-import Hero from "../components/Hero/Hero";
-import InfiniteLogoSlider from "../components/TechStack/InfiniteLogoSlider";
-import About from "../components/About/About";
-import Experience from "../components/Experience/Experience";
-import Projects from "../components/Projects/Projects";
-import Skills from "../components/Skills/Skills";
-import Achievements from "../components/Achievements/Achievements";
-import Contact from "../components/Contact/Contact";
-import Footer from "../components/Footer/Footer";
+import Hero from "../sections/Hero";
+import TechShowcase from "../sections/TechShowcase";
+import Projects from "../sections/Projects";
+import About from "../sections/About";
+import Experience from "../sections/Experience";
+import Research from "../sections/Research";
+import Achievements from "../sections/Achievements";
+import Skills from "../sections/Skills";
+import Contact from "../sections/Contact";
+import Footer from "../sections/Footer";
 
 const Home = () => {
   return (
-    <>
+    <div className="min-h-screen bg-white text-[#111111]">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
       <Navbar />
-      <Hero />
-      <InfiniteLogoSlider />
-      <About />
-      <Experience />
-      <Achievements />
-      <Projects />
-      <Skills />
-      <Contact />
+
+      <main id="main-content" tabIndex={-1}>
+        <Hero />
+        <TechShowcase />
+        <Projects />
+        <About />
+        <Experience />
+        <Research />
+        <Achievements />
+        <Skills />
+        <Contact />
+      </main>
+
       <Footer />
-    </>
+    </div>
   );
 };
 
