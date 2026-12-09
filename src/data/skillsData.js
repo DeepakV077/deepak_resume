@@ -1,123 +1,141 @@
 import {
-  Code2,
-  ServerCog,
-  Database,
-  Binary,
-  BrainCircuit,
-  Palette,
-  Clapperboard,
-  Wrench,
-  Rocket,
-} from "lucide-react";
+  FaJava,
+  FaPython,
+  FaReact,
+  FaHtml5,
+  FaCss3Alt,
+  FaNodeJs,
+  FaGitAlt,
+  FaGithub,
+  FaDocker,
+  FaNpm,
+} from "react-icons/fa";
+import {
+  SiJavascript,
+  SiTypescript,
+  SiC,
+  SiCplusplus,
+  SiTailwindcss,
+  SiVite,
+  SiExpress,
+  SiPostgresql,
+  SiSupabase,
+  SiFirebase,
+  SiGithubactions,
+  SiPostman,
+  SiVercel,
+  SiFigma,
+  SiNextdotjs,
+  SiFlutter,
+} from "react-icons/si";
 
-const skills = [
-  {
-    title: "Frontend",
-    icon: Code2,
-    items: [
-      "React",
-      "JavaScript",
-      "HTML5",
-      "CSS3",
-      "Tailwind CSS",
-      "Responsive Design",
-    ],
-  },
+export const marqueeTechnologies = [
+  { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+  { name: "React", icon: FaReact, color: "#087EA4" },
+  { name: "JavaScript", icon: SiJavascript, color: "#CA8A04" },
+  { name: "Node.js", icon: FaNodeJs, color: "#15803D" },
+  { name: "Express.js", icon: SiExpress, color: "#111111" },
+  { name: "PostgreSQL", icon: SiPostgresql, color: "#336791" },
+  { name: "Supabase", icon: SiSupabase, color: "#059669" },
+  { name: "Firebase", icon: SiFirebase, color: "#D97706" },
+  { name: "Tailwind CSS", icon: SiTailwindcss, color: "#0284C7" },
+  { name: "Vite", icon: SiVite, color: "#646CFF" },
+  { name: "Python", icon: FaPython, color: "#3776AB" },
+  { name: "Java", icon: FaJava, color: "#DC2626" },
+  { name: "Git", icon: FaGitAlt, color: "#EA580C" },
+  { name: "GitHub Actions", icon: SiGithubactions, color: "#2563EB" },
+  { name: "Figma", icon: SiFigma, color: "#7C3AED" },
+  { name: "Vercel", icon: SiVercel, color: "#111111" },
+];
 
+export const skillCategories = [
   {
-    title: "Backend",
-    icon: ServerCog,
-    items: [
-      "Node.js",
-      "Express.js",
-      "REST APIs",
-      "Authentication",
-    ],
-  },
-
-  {
-    title: "Databases",
-    icon: Database,
-    items: [
-      "PostgreSQL",
-      "Supabase",
-      "Firebase",
-      "Firestore",
-    ],
-  },
-
-  {
+    id: "programming",
     title: "Programming",
-    icon: Binary,
+    description: "Languages used across full-stack engineering, CLI tooling, and algorithmic problem solving.",
     items: [
-      "Java",
-      "Python",
-      "C",
-      "C++",
-      "JavaScript",
+      { name: "Java", icon: FaJava },
+      { name: "Python", icon: FaPython },
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "C", icon: SiC },
+      { name: "C++", icon: SiCplusplus },
     ],
   },
-
   {
-    title: "Core CS",
-    icon: BrainCircuit,
+    id: "frontend",
+    title: "Frontend",
+    description: "Accessible, responsive user interfaces and component systems.",
     items: [
-      "Data Structures",
-      "Algorithms",
-      "Object-Oriented Programming",
-      "DBMS",
-      "Operating Systems",
-      "Computer Networks",
-      "SQL",
+      { name: "React", icon: FaReact },
+      { name: "HTML5", icon: FaHtml5 },
+      { name: "CSS3", icon: FaCss3Alt },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+      { name: "Vite", icon: SiVite },
     ],
   },
-
   {
+    id: "backend",
+    title: "Backend",
+    description: "Server-side APIs, webhook verification, and CLI runtime tooling.",
+    items: [
+      { name: "Node.js", icon: FaNodeJs },
+      { name: "Express.js", icon: SiExpress },
+      { name: "REST APIs", icon: null },
+    ],
+  },
+  {
+    id: "database-cloud",
+    title: "Database & Cloud",
+    description: "Relational data modeling, Row Level Security, and managed cloud backends.",
+    items: [
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "Supabase", icon: SiSupabase },
+      { name: "Firebase", icon: SiFirebase },
+    ],
+  },
+  {
+    id: "software-engineering",
+    title: "Software Engineering",
+    description: "Core computer science fundamentals applied to maintainable systems.",
+    items: [
+      { name: "Data Structures & Algorithms", icon: null },
+      { name: "Object-Oriented Programming", icon: null },
+      { name: "DBMS", icon: null },
+      { name: "Operating Systems", icon: null },
+      { name: "Computer Networks", icon: null },
+    ],
+  },
+  {
+    id: "developer-tools",
+    title: "Developer Tools",
+    description: "Version control, package publishing, API testing, and CI/CD automation.",
+    items: [
+      { name: "Git", icon: FaGitAlt },
+      { name: "GitHub", icon: FaGithub },
+      { name: "npm", icon: FaNpm },
+      { name: "Postman", icon: SiPostman },
+      { name: "GitHub Actions", icon: SiGithubactions },
+      { name: "Vercel", icon: SiVercel },
+    ],
+  },
+  {
+    id: "design",
     title: "Design",
-    icon: Palette,
+    description: "Product interfaces, wireframing, visual identity, and multimedia editing.",
     items: [
-      "UI/UX Design",
-      "Figma",
-      "Wireframing",
-      "Prototyping",
-    ],
-  },
-
-  {
-    title: "Creative",
-    icon: Clapperboard,
-    items: [
-      "Video Editing",
-      "Graphic Design",
-      "Branding",
-      "Content Creation",
-    ],
-  },
-
-  {
-    title: "Tools",
-    icon: Wrench,
-    items: [
-      "Git",
-      "GitHub",
-      "VS Code",
-      "Postman",
-      "Vercel",
-      "npm",
-    ],
-  },
-
-  {
-    title: "Currently Learning",
-    icon: Rocket,
-    items: [
-      "Artificial Intelligence",
-      "System Design",
-      "Next.js",
-      "Docker",
-      "Cloud Computing",
+      { name: "Figma", icon: SiFigma },
+      { name: "UI/UX Design", icon: null },
+      { name: "Prototyping", icon: null },
+      { name: "Video Editing", icon: null },
     ],
   },
 ];
 
-export default skills;
+export const currentlyLearning = [
+  { name: "Docker", icon: FaDocker },
+  { name: "System Design", icon: null },
+  { name: "Cloud Computing", icon: null },
+  { name: "Next.js", icon: SiNextdotjs },
+  { name: "Flutter", icon: SiFlutter },
+];

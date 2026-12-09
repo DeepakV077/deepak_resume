@@ -1,274 +1,390 @@
 const projects = [
   {
     id: 1,
-    title: "OceanAI",
-    subtitle: "AI-Powered Marine Intelligence Platform",
+    slug: "securetrail",
+    priority: 1,
+    tier: "featured",
+    badge: "Open Source CLI · v1.2.1",
+    title: "SecureTrail",
+    subtitle: "Unified Security Scanning CLI for Developers",
+    category: "Open Source / Developer Tools / Application Security",
     description:
-      "AI-powered marine intelligence platform that provides satellite-based environmental monitoring, interactive dashboards, geospatial visualization, and analytics to support ocean research and decision-making.",
-    image: "/projects/oceanai.png",
-    category: "AI • Full Stack",
-    featured: true,
+      "An open-source security scanning CLI designed to help developers identify security risks in their codebases before deployment.",
+    previewType: "terminal",
+    image: "",
+    imageAlt: "SecureTrail command-line security scan preview",
     technologies: [
-      "React",
+      "TypeScript",
       "Node.js",
-      "Firebase",
-      "REST API",
-      "AI"
+      "npm",
+      "GitHub Actions",
+      "CLI Architecture",
+      "DevSecOps",
     ],
     features: [
-      "Interactive Dashboard",
-      "Real-time Monitoring",
-      "Analytics & Insights",
-      "Responsive UI"
+      "Secret detection with automatic redaction across outputs",
+      "Environment configuration & .env security scanning",
+      "Dependency vulnerability scanning via OSV data",
+      "Opt-in Static Application Security Testing (SAST)",
+      "Unified risk intelligence & prioritized findings",
+      "Terminal, deterministic JSON, and SARIF 2.1.0 reporting",
+      "CI/CD integration with exit-code contracts & monorepo support",
+      "Configurable scanning workflows (.securetrailrc.json)",
     ],
-    github: "https://github.com/DeepakV077/dooms",
-    live: "https://oceanai.vercel.app",
-    badge: "Featured",
-    accent: "#2563EB",
+    github: "https://github.com/DeepakV077/securetrail",
+    npm: "https://www.npmjs.com/package/securetrail",
+    live: "",
+    installCommand: "npm install -g securetrail",
+    terminalLines: [
+      { type: "cmd", text: "npm install -g securetrail" },
+      { type: "cmd", text: "securetrail scan . --format sarif --output results.sarif" },
+      { type: "info", text: "SecureTrail v1.2.1 · Scanners: secrets, environment, dependencies" },
+      { type: "ok", text: "secrets       42 files analyzed · coverage complete" },
+      { type: "ok", text: "environment   .env boundary checks verified" },
+      { type: "warn", text: "dependencies  OSV advisory check completed · review findings" },
+      { type: "cmd", text: "securetrail risk ." },
+      { type: "info", text: "SARIF 2.1.0 written to results.sarif · sensitive literals redacted" },
+    ],
     overview:
-      "OceanAI is an AI-powered marine intelligence platform designed to visualize environmental data, monitor marine conditions, and provide interactive analytics through a modern dashboard.",
+      "SecureTrail is an open-source, MIT-licensed command-line security scanner built in TypeScript and published on npm. It brings secrets scanning, environment configuration checks, OSV-backed dependency auditing, and opt-in Babel AST SAST analysis into one developer-friendly CLI workflow.",
     problem:
-      "Marine monitoring data is often scattered across multiple systems and difficult to analyze efficiently.",
+      "Developers often rely on disconnected tools to check for leaked secrets, unsafe environment configuration, vulnerable packages, and risky code patterns—causing security checks to be skipped before commits or CI runs.",
     solution:
-      "OceanAI centralizes marine data into a single dashboard with AI-powered insights and interactive visualization.",
+      "Built a unified CLI (`securetrail scan .` and `securetrail risk .`) with deterministic JSON (schema v1.0.0) and SARIF 2.1.0 outputs, strict exit codes for CI/CD pipelines, and automatic redaction of matched secret literals across all reports.",
     myRole:
-      "Designed and developed the complete frontend architecture, responsive UI, dashboard components, and API integration.",
+      "Author and maintainer. Designed the multi-scanner CLI architecture, Babel AST analysis integration, monorepo lockfile resolution, risk prioritization engine, configuration validation, and npm/GitHub Actions release workflow.",
+    architecture:
+      "Modular TypeScript scanner pipeline running built-in Secrets, Environment, Dependency (OSV), and opt-in SAST scanners with normalized per-file coverage tracking (`eligibleFiles`, `analyzedFiles`, `unsupportedFiles`, `timedOutFiles`), guarded output writers, and workspace root resolution.",
     challenges: [
-      "Building responsive analytics dashboards",
-      "Optimizing performance",
-      "Designing reusable components"
+      "Preventing accidental exposure of detected secret literals in terminal, JSON, SARIF, and config outputs",
+      "Tracking accurate scan completeness across partial, timed-out, or unsupported files (`--fail-on-incomplete`)",
+      "Resolving monorepo workspace lockfiles across npm, pnpm, and Yarn projects",
+      "Ensuring reliable cross-platform CLI execution on Node.js >= 20",
     ],
     learnings: [
-      "Scalable React architecture",
-      "State management",
-      "Dashboard UX principles"
-    ]
+      "AST-based static analysis using @babel/parser and @babel/traverse",
+      "SARIF 2.1.0 schema compliance for GitHub Code Scanning integration",
+      "Designing strict CI/CD exit-code contracts and unit/integration testing with Jest",
+    ],
   },
   {
     id: 2,
-    title: "Zyra Academy",
-    subtitle: "EdTech Platform & Founder Project",
+    slug: "kareem-bhai-veetu-biryani",
+    priority: 2,
+    tier: "featured",
+    badge: "Client Full-Stack Platform",
+    title: "Kareem Bhai Veetu Biryani",
+    subtitle: "Full-Stack Food Ordering & Delivery Management System",
+    category: "Full Stack / Food Delivery / Business Application",
     description:
-      "Official platform for Zyra Academy that enables students to explore courses, access learning resources, build professional resumes, and strengthen their technical careers through a modern, scalable web application.",
-    image: "/projects/zyra.png",
-    category: "EdTech • Startup",
-    featured: false,
+      "A full-stack food ordering and delivery management application developed for a local food business in Chennai.",
+    previewType: "architecture",
+    image: "",
+    imageAlt: "Kareem Bhai Veetu Biryani full-stack order lifecycle and role workflow diagram",
     technologies: [
       "React",
       "Vite",
-      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
       "Supabase",
-      "JavaScript"
+      "PostgreSQL",
+      "Razorpay",
     ],
     features: [
-      "Authentication",
-      "Responsive Design",
-      "Cloud Database",
-      "Modern UI"
+      "Customer registration, authentication & address management",
+      "Product browsing, offers, combos, cart & checkout",
+      "Razorpay payment integration with verification & webhooks",
+      "Live order lifecycle tracking & customer order history",
+      "Admin order management & catalog control",
+      "Delivery partner assignment & fulfillment workflows",
     ],
-   
-    live: "https://zyraacademy.vercel.app",
-    badge: "Founder Project",
-    accent: "#7C3AED",
+    github: "",
+    live: "",
+    orderLifecycle: [
+      "Confirmed",
+      "Preparing",
+      "Out for Delivery",
+      "Delivered",
+    ],
     overview:
-      "Zyra Academy is a modern EdTech platform and founder initiative built to empower tech learners with structured courses, resume building tools, and career learning resources.",
+      "A complete full-stack food ordering, payment, and delivery operations platform built for a Chennai-based food business, connecting customers, kitchen/admin operators, and delivery partners inside one cohesive system.",
     problem:
-      "Aspiring developers struggle to find a centralized platform that combines quality curriculum, practical tools like resume generators, and career-readiness materials.",
+      "Local food businesses often rely on manual phone/WhatsApp order taking or high-commission aggregators, leaving them without structured order tracking, verified digital payments, or delivery assignment workflows.",
     solution:
-      "Developed Zyra Academy, a unified educational portal with course pathways, interactive resume utilities, and database-driven progress tracking.",
+      "Engineered a custom React + Express.js + Supabase/PostgreSQL application covering customer ordering, Razorpay checkout verification, webhook state synchronization, and role-separated admin and delivery partner dashboards.",
     myRole:
-      "Founder and Lead Developer. Architected the client-side system, database schemas on Supabase, authentication flow, and course management portal.",
+      "Full Stack Developer. Designed the PostgreSQL relational schema, Supabase Row Level Security policies, Express.js payment verification and webhook endpoints, and customer, admin, and delivery interfaces.",
+    architecture:
+      "React + Vite frontend communicating with Express.js backend services and Supabase (Auth + PostgreSQL with RLS). Role-based access separates Customer, Admin, and Delivery Partner capabilities around the four-stage order lifecycle: Confirmed → Preparing → Out for Delivery → Delivered.",
     challenges: [
-      "Managing dynamic curriculum state",
-      "Implementing real-time resume template generation",
-      "Securing user data and course enrollments"
+      "Enforcing strict Row Level Security and role-based access control across customer, admin, and delivery views",
+      "Handling Razorpay signature verification and asynchronous webhook events reliably",
+      "Designing an intuitive multi-role order state machine from confirmation through delivery",
     ],
     learnings: [
-      "Startup product lifecycle management",
-      "Supabase architecture and authentication",
-      "Rich text rendering and PDF layout generation"
-    ]
+      "Production-oriented PostgreSQL schema design and Supabase RLS policies",
+      "Idempotent payment verification and webhook signature validation",
+      "Translating local business operations into clear digital workflows",
+    ],
   },
   {
     id: 3,
-    title: "Mazhai Thuli",
-    subtitle: "Smart Rainwater Harvesting Monitoring Platform",
+    slug: "oceanai",
+    priority: 3,
+    tier: "selected",
+    badge: "AI & Visualization",
+    title: "OceanAI",
+    subtitle: "AI-Powered Marine Intelligence Platform",
+    category: "AI / Marine Intelligence",
     description:
-      "Software platform developed for the AICTE Rural Internship to monitor storage tank levels, detect water levels, generate overflow alerts, and support groundwater recharge through intelligent rainwater harvesting.",
-    image: "/projects/mazhaithuli.png",
-    category: "Smart Village • Sustainability",
-    featured: false,
-    technologies: [
-      "React",
-      "Vite",
-      "Tailwind CSS",
-      "Firebase",
-      "Recharts"
-    ],
+      "An AI-powered marine intelligence platform providing marine species prediction, weather prediction, and interactive environmental data visualization.",
+    previewType: "image",
+    image: "/projects/oceanai.webp",
+    imageAlt: "OceanAI marine intelligence dashboard screenshot",
+    technologies: ["React", "Node.js", "Firebase", "REST API", "AI"],
     features: [
-      "Tank Level Monitoring",
-      "Overflow Alerts",
-      "Groundwater Recharge",
-      "Analytics Dashboard"
+      "Marine species prediction interface",
+      "Weather prediction & condition tracking",
+      "Environmental data visualization",
+      "Interactive responsive dashboard",
     ],
-   
-    live: "https://rainwater-harvesting-33.onrender.com",
-    badge: "AICTE Rural Internship",
-    accent: "#06B6D4",
+    github: "https://github.com/DeepakV077/dooms",
+    live: "https://oceanai.vercel.app",
     overview:
-      "Mazhai Thuli is a smart rainwater harvesting and level monitoring system designed for AICTE Rural Internship to optimize water conservation and prevent wastage.",
+      "OceanAI is an AI-powered marine intelligence platform built to centralize environmental indicators, marine species insights, and weather predictions inside a clean analytical interface.",
     problem:
-      "Rainwater harvesting in rural areas lacks real-time monitoring, leading to storage overflow, inefficient groundwater recharge, and lack of visibility.",
+      "Marine and coastal intelligence data is frequently fragmented across disparate sources, making quick interpretation difficult for researchers and planners.",
     solution:
-      "A software application integrated with IoT sensors that displays real-time tank level telemetry, alerts users of overflows, and optimizes groundwater injection.",
+      "Developed a centralized web dashboard integrating REST APIs and AI-assisted prediction views for species patterns, weather conditions, and environmental trends.",
     myRole:
-      "Lead Developer. Built the telemetry dashboard, integrated Firebase database triggers, and designed data visualizer using Recharts.",
+      "Designed and developed the frontend architecture, interactive dashboard components, responsive layouts, and API integration.",
+    architecture:
+      "React single-page dashboard backed by Node.js/REST API integrations and Firebase services for structured marine data views.",
     challenges: [
-      "Visualizing rapid real-time telemetry datasets",
-      "Designing offline-first caching for remote monitoring",
-      "Configuring threshold-based notification systems"
+      "Structuring multi-parameter environmental data into readable visual cards",
+      "Keeping dashboard layouts responsive across desktop and mobile viewports",
+      "Designing reusable data-visualization components",
     ],
     learnings: [
-      "Real-time database triggers",
-      "Telemetry data visualization using Recharts",
-      "IoT-to-web telemetry synchronization"
-    ]
+      "Modular React dashboard architecture",
+      "Asynchronous API state handling",
+      "Information hierarchy for analytical UIs",
+    ],
   },
   {
     id: 4,
-    title: "AffordShop",
-    subtitle: "Modern Full Stack E-Commerce Platform",
+    slug: "zyra-academy",
+    priority: 4,
+    tier: "selected",
+    badge: "Technical Lead",
+    title: "Zyra Academy",
+    subtitle: "EdTech Web Platform & Learning Portal",
+    category: "EdTech / Web Platform",
     description:
-      "A scalable e-commerce application with secure authentication, product management, shopping cart, and a clean user experience.",
-    image: "/projects/affordshop.png",
-    category: "E-Commerce",
-    featured: false,
-    technologies: [
-      "React",
-      "Express.js",
-      "PostgreSQL",
-      "Tailwind CSS"
-    ],
+      "Web platform for Zyra Academy enabling learners to explore technical education resources, webinars, and career-oriented programs.",
+    previewType: "image",
+    image: "/projects/zyra.webp",
+    imageAlt: "Zyra Academy web platform screenshot",
+    technologies: ["React", "Vite", "Tailwind CSS", "Supabase"],
     features: [
-      "Authentication",
-      "Shopping Cart",
-      "Product Management",
-      "Responsive UI"
+      "Technical education & webinar showcase",
+      "Supabase-backed data integration",
+      "Responsive modern UI architecture",
+      "Fast Vite production bundling",
     ],
-    github: "https://github.com/DeepakV077/AffordShop",
-    live: "",
-    badge: "Production Ready",
-    accent: "#10B981",
+    github: "",
+    live: "https://zyraacademy.vercel.app",
     overview:
-      "AffordShop is a full-featured, production-ready, full-stack e-commerce marketplace featuring product management, shopping cart functionality, and secure transactions.",
+      "Zyra Academy is an EdTech web platform delivering structured technical education resources, webinars, and student-focused digital initiatives.",
     problem:
-      "Generic e-commerce platforms are bloated, slow, and expensive to customize, while custom builds often lack secure API design and clean codebase separation.",
+      "Students exploring modern software engineering often struggle to navigate scattered tutorials without clear learning pathways or cohesive digital tools.",
     solution:
-      "AffordShop delivers a decoupled full-stack React-Express-PostgreSQL application with clean data endpoints, session validation, and optimized loading times.",
+      "As Technical Lead, built and maintained the Zyra Academy web application using React, Vite, Tailwind CSS, and Supabase with a focus on clarity, performance, and responsive design.",
     myRole:
-      "Full Stack Developer. Developed the Express.js backend REST APIs, PostgreSQL data schemas, cart state logic, and Tailwind-based UI components.",
+      "Technical Lead (2025 – Present). Led technical direction, frontend architecture, UI/UX implementation, Supabase integration, and deployment.",
+    architecture:
+      "React + Vite application styled with Tailwind CSS and integrated with Supabase backend services.",
     challenges: [
-      "Managing complex relational database schemas for orders",
-      "Optimizing state consistency for shopping cart",
-      "Implementing secure session routing"
+      "Coordinating product updates alongside visual and content iterations",
+      "Designing clean, fast-loading pages for student audiences",
+      "Integrating Supabase services cleanly within the frontend",
     ],
     learnings: [
-      "Relational database design (PostgreSQL)",
-      "RESTful API design and middleware execution",
-      "State synchronization and storage caching"
-    ]
+      "Technical coordination across product and design workflows",
+      "Supabase integration patterns with React and Vite",
+      "Performance-focused frontend delivery",
+    ],
   },
   {
     id: 5,
-    title: "Avis Saloon",
-    subtitle: "Luxury Salon Management & Appointment Platform",
+    slug: "mazhai-thuli",
+    priority: 5,
+    tier: "selected",
+    badge: "Software Platform",
+    title: "Mazhai Thuli",
+    subtitle: "Smart Rainwater Harvesting Monitoring Software",
+    category: "Sustainability / Smart Water Management",
     description:
-      "A premium business website developed for AVIS Salon featuring online appointment booking, service management, product showcase, customer engagement, and a modern responsive user experience that strengthens the salon's digital presence.",
-    image: "/projects/avis.png",
-    category: "Business Solution",
-    featured: false,
-    technologies: [
-      "React",
-      "Vite",
-      "Tailwind CSS",
-      "Firebase",
-      "JavaScript"
-    ],
+      "A software platform developed for a proposed smart rainwater harvesting solution for Nallur Village, covering storage tank level monitoring, water level detection, overflow alerts, and groundwater recharge workflow monitoring.",
+    previewType: "image",
+    image: "/projects/mazhaithuli.webp",
+    imageAlt: "Mazhai Thuli rainwater harvesting monitoring dashboard screenshot",
+    technologies: ["React", "Vite", "Tailwind CSS", "Firebase", "Recharts"],
     features: [
-      "Online Appointment Booking",
-      "Service Management",
-      "Product Showcase",
-      "Responsive Design",
-      "Modern UI/UX",
-      "Business Branding"
+      "Storage tank level monitoring interface",
+      "Water level detection & threshold visualization",
+      "Overflow alert notifications",
+      "Proposed overflow-water diversion workflow for groundwater recharge",
     ],
     github: "",
-    live: "https://avis-saloon.vercel.app",
-    badge: "Client Project",
-    accent: "#F59E0B",
+    live: "https://rainwater-harvesting-33.onrender.com",
     overview:
-      "AVIS Salon is a luxury salon management and booking portal featuring online appointment scheduling, service showcase, product displays, and customer engagement tools.",
+      "Mazhai Thuli is a software monitoring platform built for a proposed smart rainwater harvesting initiative for Nallur Village. My contribution was strictly software development—creating the web interface to track storage levels, trigger overflow alerts, and model the proposed overflow-water diversion workflow for groundwater recharge.",
     problem:
-      "Traditional salon businesses suffer from booking friction, manual schedule management, and lack of visual branding for high-end services.",
+      "Rural rainwater harvesting proposals need clear digital monitoring and alert workflows so storage overflow can be identified early and routed toward groundwater recharge.",
     solution:
-      "Created a modern appointment management platform with real-time slot selection, visual portfolios, service categorization, and branding pages.",
+      "Built a web-based monitoring and visualization platform with Firebase integration and Recharts data views to represent tank levels, water level thresholds, overflow alerts, and the proposed diversion workflow.",
     myRole:
-      "Freelance Full Stack Developer. Designed the branding language, built booking flows, and implemented Firebase database logic for slot reservations.",
+      "Software Developer (software development only; did not build or deploy physical IoT hardware). Built the React dashboard, Recharts visualizations, and Firebase data layer.",
+    architecture:
+      "React + Vite dashboard styled with Tailwind CSS, using Recharts for level visualization and Firebase for application data persistence.",
     challenges: [
-      "Preventing scheduling conflicts in real-time bookings",
-      "Designing an elegant, high-end user interface matching salon aesthetics",
-      "Managing client-side appointment states"
+      "Presenting water-level thresholds and overflow alerts with immediate visual clarity",
+      "Modeling the proposed groundwater recharge diversion workflow clearly in software",
+      "Maintaining responsive charts across varying viewport sizes",
     ],
     learnings: [
-      "Real-time appointment slot concurrency locking",
-      "Luxury UI/UX design styling patterns",
-      "Firebase Firestore database querying"
-    ]
+      "Data visualization design with Recharts",
+      "Structuring alert thresholds and monitoring states",
+      "Designing software interfaces for sustainability initiatives",
+    ],
   },
   {
     id: 6,
-    title: "UR Salon",
-    subtitle: "Professional Salon Website",
+    slug: "avis-saloon",
+    priority: 6,
+    tier: "selected",
+    badge: "Client Website",
+    title: "Avis Saloon",
+    subtitle: "Business & Brand Showcase Website",
+    category: "Client Website / Business Website",
     description:
-      "A modern salon website designed to showcase premium grooming services, pricing, products, and brand identity through an elegant and responsive interface.",
-    image: "/projects/ur.png",
-    category: "Business Website",
-    featured: false,
-    technologies: [
-      "React",
-      "Tailwind CSS",
-      "JavaScript"
-    ],
+      "A responsive business website created for Avis Saloon to strengthen digital branding, present grooming services clearly, and enhance customer experience.",
+    previewType: "image",
+    image: "/projects/avis.webp",
+    imageAlt: "Avis Saloon responsive business website screenshot",
+    technologies: ["React", "Vite", "Tailwind CSS", "JavaScript"],
     features: [
-      "Service Showcase",
-      "Pricing Section",
-      "Product Display",
-      "Responsive Layout",
-      "Premium UI"
+      "Cohesive business branding & visual identity",
+      "Structured grooming service presentation",
+      "Gallery & customer contact experience",
+      "Mobile-first responsive layout",
+    ],
+    github: "",
+    live: "https://avis-saloon.vercel.app",
+    overview:
+      "A custom business website developed for Avis Saloon to establish a polished digital presence, showcase services and pricing, and make customer inquiries effortless across devices.",
+    problem:
+      "Local service businesses often lack a clean, mobile-friendly website that communicates service quality and brand identity effectively.",
+    solution:
+      "Designed and shipped a fast, responsive React + Tailwind CSS business website focused on visual polish, service clarity, and mobile usability.",
+    myRole:
+      "Freelance Web Developer. Handled client requirements gathering, UI/UX design, frontend implementation, and deployment.",
+    architecture:
+      "Static-first React + Vite application styled with Tailwind CSS and deployed on Vercel.",
+    challenges: [
+      "Balancing rich visual service presentation with fast mobile page loads",
+      "Translating client brand preferences into an accessible layout",
+    ],
+    learnings: [
+      "End-to-end client communication and requirement translation",
+      "Service-business UX and mobile-first responsive polish",
+    ],
+  },
+  {
+    id: 7,
+    slug: "ur-salon",
+    priority: 7,
+    tier: "selected",
+    badge: "Client Website",
+    title: "UR Salon",
+    subtitle: "Professional Salon Digital Presence",
+    category: "Client Website / Business Website",
+    description:
+      "A responsive business website crafted for UR Salon to present grooming services, pricing, and brand identity with modern UI/UX.",
+    previewType: "image",
+    image: "/projects/ur.webp",
+    imageAlt: "UR Salon business website screenshot",
+    technologies: ["React", "Tailwind CSS", "JavaScript"],
+    features: [
+      "Service catalog & structured pricing",
+      "Brand-aligned visual presentation",
+      "Responsive desktop and mobile layouts",
+      "Clean customer navigation",
     ],
     github: "",
     live: "https://ur-salon.in",
-    badge: "Business Website",
-    accent: "#0F172A",
     overview:
-      "UR Salon is a professional salon website designed to showcase premium grooming services, pricing, and brand identity through an elegant user experience.",
+      "UR Salon is a client business website built to present grooming services, pricing tables, and brand identity through a refined, responsive web interface.",
     problem:
-      "Local grooming services need an online presence to publish service descriptions and pricing catalogs without complex admin systems.",
+      "Customers needed a clear online destination to browse grooming services and pricing without clutter or slow-loading pages.",
     solution:
-      "A lightweight, highly responsive business marketing site displaying services, interactive pricing tables, and salon portfolios.",
+      "Built a lightweight, responsive React and Tailwind CSS website emphasizing clean typography, scannable service menus, and direct customer engagement.",
     myRole:
-      "Frontend Developer. Designed and developed the user interface, custom CSS animations, responsive pricing matrices, and contact call-to-actions.",
+      "Freelance Frontend Developer. Designed the visual layout, service presentation components, and responsive styling.",
+    architecture:
+      "Lightweight React single-page business site built with Tailwind CSS and deployed to a custom domain.",
     challenges: [
-      "Implementing performant CSS layouts for interactive pricing menus",
-      "Ensuring pixel-perfect responsive layouts on small devices",
-      "Optimizing image assets for ultra-fast load times"
+      "Structuring detailed service and pricing sections cleanly on narrow mobile screens",
+      "Optimizing layout clarity for first-time visitors",
     ],
     learnings: [
-      "Advanced responsive layouts",
-      "Static site optimization and asset delivery",
-      "Interactive web transitions and menu systems"
-    ]
-  }
+      "Business-oriented UI/UX structuring",
+      "Responsive pricing and catalog presentation",
+    ],
+  },
+  {
+    id: 8,
+    slug: "affordshop",
+    priority: 8,
+    tier: "additional",
+    badge: "Full Stack Project",
+    title: "AffordShop",
+    subtitle: "Full-Stack E-Commerce Web Application",
+    category: "Full Stack / E-Commerce",
+    description:
+      "A full-stack e-commerce web application built with React, Express.js, and PostgreSQL featuring authentication, product management, and cart workflows.",
+    previewType: "image",
+    image: "/projects/affordshop.webp",
+    imageAlt: "AffordShop e-commerce application screenshot",
+    technologies: ["React", "Express.js", "PostgreSQL", "Tailwind CSS"],
+    features: [
+      "User authentication workflow",
+      "Product catalog & management",
+      "Shopping cart state management",
+      "Responsive storefront layout",
+    ],
+    github: "https://github.com/DeepakV077/AffordShop",
+    live: "",
+    overview:
+      "AffordShop is a full-stack e-commerce project exploring decoupled REST API architecture with React on the frontend and Express.js + PostgreSQL on the backend.",
+    problem:
+      "Practiced designing a clean separation between storefront UI state and relational database persistence for products, users, and carts.",
+    solution:
+      "Implemented a React + Tailwind CSS frontend paired with Express.js REST endpoints and PostgreSQL data modeling.",
+    myRole:
+      "Full Stack Developer. Built the frontend storefront, REST API endpoints, and PostgreSQL schema.",
+    architecture:
+      "Decoupled React client communicating with an Express.js API server backed by PostgreSQL.",
+    challenges: [
+      "Designing relational schemas for products, users, and cart items",
+      "Synchronizing client cart state with backend API responses",
+    ],
+    learnings: [
+      "PostgreSQL relational modeling",
+      "Express.js REST API structuring and middleware patterns",
+    ],
+  },
 ];
 
 export default projects;
